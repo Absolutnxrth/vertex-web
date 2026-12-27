@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vertex · made for every shift — Archivo Collection 26</title>
+  <meta name="description" content="Catálogo oficial de VERTEX (@vertex.sco). Gorros QX ($180) en Classic y Volume Fit, Bandanas QX ($150) y Preventa Guadalupe Reyes 26." />
+  <meta name="theme-color" content="#F6F5F1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#F6F5F1',
+            ink: '#0E1113',
+            sage: '#2D5A4C',
+            sageDeep: '#1E3F35',
+            cobalt: '#1D4ED8',
+            line: 'rgba(14, 17, 19, 0.08)'
+          },
+          fontFamily: {
+            display: ['"Instrument Serif"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bone: #F6F5F1;
+      --ink: #0E1113;
+      --sage: #2D5A4C;
+      --sage-deep: #1E3F35;
+      --cobalt: #1D4ED8;
+      --line: rgba(14, 17, 19, 0.08);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    body {
+      background-color: var(--bone);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    ::selection { background: rgba(45, 90, 76, 0.18); color: var(--ink); }
+    :focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bone); }
+    ::-webkit-scrollbar-thumb { background: rgba(14, 17, 19, 0.28); border-radius: 99px; border: 2px solid var(--bone); }
+
+    .logo-ink {
+      mix-blend-mode: multiply;
+      filter: contrast(1.35) brightness(0.92);
+    }
+    .logo-on-dark {
+      filter: invert(1) contrast(1.15) brightness(1.05);
+    }
+
+    .read-bar {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: var(--sage);
+    }
+
+    .line-mask { overflow: hidden; display: block; }
+    .line-inner {
+      display: block;
+      transform: translateY(110%);
+      will-change: transform;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 42s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .product-shot img {
+      transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-shot img,
+    .product-card:focus-within .product-shot img {
+      transform: scale(1.05);
+    }
+    .quick-add {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 280ms var(--ease), transform 280ms var(--ease);
+    }
+    .product-card:hover .quick-add,
+    .product-card:focus-within .quick-add {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fit-card {
+      transition: border-color 280ms var(--ease), background-color 280ms var(--ease), transform 280ms var(--ease);
+    }
+    .fit-card.is-on {
+      border-color: var(--sage);
+      background: rgba(45, 90, 76, 0.06);
+    }
+    .fit-card:active { transform: scale(0.985); }
+
+    .cta-glow {
+      position: relative;
+      isolation: isolate;
+    }
+    .cta-glow::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(120deg, transparent 20%, rgba(246, 245, 241, 0.85), transparent 80%);
+      background-size: 220% 100%;
+      animation: sheen 4.8s ease-in-out infinite;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    @keyframes sheen {
+      0%, 100% { background-position: 120% 0; }
+      50% { background-position: -20% 0; }
+    }
+
+    .drawer-panel { transition: transform 480ms var(--ease); }
+    .modal-panel { transition: transform 420ms var(--ease), opacity 420ms var(--ease); }
+
+    .toast {
+      transition: opacity 320ms var(--ease), transform 320ms var(--ease);
+    }
+
+    @media (max-width: 767px) {
+      .quick-add { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .cta-glow::before { animation: none; }
+      .line-inner { transform: none !important; }
+      .product-shot img, .quick-add, .drawer-panel, .modal-panel, .toast, .fit-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <script>
+    const CONFIG = {
+      whatsappNumber: "527291763310",
+      instagramHandle: "vertex.sco",
+      brandName: "vertex",
+      imageExt: "png",
+      isotipoLogo: "assets/logos%20-%202.PNG",
+      wordmarkLogo: "assets/logos%20-%201.PNG"
+    };
+  </script>
+
+  <header class="fixed inset-x-0 top-0 z-40 border-b border-[rgba(14,17,19,0.08)] bg-[rgba(246,245,241,0.78)] backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <a href="#inicio" class="flex min-w-0 items-center gap-2.5">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[rgba(14,17,19,0.08)] bg-white">
+          <img src="assets/logos%20-%202.PNG" alt="vtx" class="logo-ink h-12 w-12 max-w-none object-contain" />
+        </span>
+        <span class="flex h-9 w-[108px] shrink-0 items-center overflow-hidden sm:w-[124px]">
+          <img src="assets/logos%20-%201.PNG" alt="vertex" class="logo-ink h-20 w-auto max-w-none -translate-y-1 object-cover object-top" />
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-[13px] font-medium tracking-[-0.01em] text-[rgba(14,17,19,0.62)] md:flex" aria-label="Secciones">
+        <a href="#guia" class="transition hover:text-ink">Silueta y Fit</a>
+        <a href="#catalogo" class="transition hover:text-ink">Colección (40)</a>
+        <a href="#preventa" class="transition hover:text-ink">Preventa GR26</a>
+        <a href="#politicas" class="transition hover:text-ink">Políticas</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://instagram.com/vertex.sco" target="_blank" rel="noopener" class="hidden rounded-full border border-[rgba(14,17,19,0.12)] bg-white/70 px-3.5 py-2 text-[11px] font-medium tracking-[0.08em] uppercase text-ink transition hover:border-sage sm:inline-flex">
+          @vertex.sco
+        </a>
+        <button type="button" onclick="toggleCart(true)" class="relative flex min-h-11 items-center gap-2 rounded-full bg-sage px-4 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-bone transition hover:bg-sageDeep">
+          <span>Carrito</span>
+          <span id="cart-badge" class="tabular-nums rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+    <div id="read-bar" class="read-bar" aria-hidden="true"></div>
+  </header>
+
+  <section id="inicio" class="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-bone pt-24">
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute -right-24 top-16 h-[42vw] w-[42vw] max-w-[520px] rounded-full border border-[rgba(14,17,19,0.06)]"></div>
+      <div class="absolute right-[8%] top-[18%] hidden w-[min(34vw,420px)] md:block" data-parallax>
+        <img src="assets/logos%20-%202.PNG" alt="" class="logo-ink w-full opacity-[0.09]" />
+      </div>
+    </div>
+
+    <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-4 pb-10 sm:px-6 sm:pb-14">
+      <p class="font-mono text-[11px] tracking-[0.22em] text-sage uppercase">Collection 26 · Archivo QX</p>
+
+      <h1 class="mt-5 max-w-5xl font-display text-[clamp(3.1rem,9.2vw,6.6rem)] leading-[0.9] tracking-[-0.03em] text-ink">
+        <span class="line-mask"><span class="line-inner">Everyone remembers</span></span>
+        <span class="line-mask"><span class="line-inner">their <em class="font-normal italic">firsts.</em></span></span>
+      </h1>
+
+      <p class="mt-6 max-w-[62ch] text-[16px] leading-[1.65] text-[rgba(14,17,19,0.72)] sm:text-[17px]">
+        Your next first starts here. Tu primer semestre, tus primeras prácticas, tu primera guardia y todo lo que vendrá después. Gorros y bandanas quirúrgicas hechas para cada turno.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <a href="#catalogo" class="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 text-[13px] font-semibold tracking-[0.06em] text-bone uppercase transition hover:bg-sage">
+          Explorar colección (40)
+        </a>
+        <button type="button" onclick="toggleCart(true)" class="inline-flex min-h-12 items-center justify-center rounded-full border border-[rgba(14,17,19,0.14)] bg-white px-6 text-[13px] font-semibold tracking-[0.04em] text-ink uppercase transition hover:border-sage">
+          Ver mi carrito (<span id="hero-cart-count" class="tabular-nums">0</span>)
+        </button>
+      </div>
+
+      <dl class="mt-8 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[rgba(14,17,19,0.08)] bg-[rgba(14,17,19,0.08)] sm:max-w-lg">
+        <div class="bg-white px-4 py-3.5">
+          <dt class="font-mono text-[10px] tracking-[0.18em] text-[rgba(14,17,19,0.5)] uppercase">Gorro QX</dt>
+          <dd class="mt-1 font-mono text-[18px] font-semibold tabular-nums text-ink">$180 <span class="text-[11px] font-medium">MXN</span></dd>
+        </div>
+        <div class="bg-white px-4 py-3.5">
+          <dt class="font-mono text-[10px] tracking-[0.18em] text-[rgba(14,17,19,0.5)] uppercase">Bandana QX</dt>
+          <dd class="mt-1 font-mono text-[18px] font-semibold tabular-nums text-ink">$150 <span class="text-[11px] font-medium">MXN</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative border-y border-[rgba(14,17,19,0.08)] bg-ink text-bone">
+      <div class="overflow-hidden py-3">
+        <div class="marquee-track font-mono text-[11px] tracking-[0.22em] uppercase">
+          <span class="px-6">Made for every shift</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Collection 26</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Gorro QX $180</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Bandana QX $150</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Classic Fit · Volume Fit</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">@vertex.sco</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Made for every shift</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Collection 26</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Gorro QX $180</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Bandana QX $150</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">Classic Fit · Volume Fit</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+          <span class="px-6">@vertex.sco</span>
+          <span class="px-6 text-[rgba(246,245,241,0.45)]">·</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guia" class="bg-bone py-24 sm:py-32">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-sage uppercase">Your before first shift</p>
+        <h2 class="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95] tracking-[-0.03em] text-balance text-ink">
+          Cada persona y cada cabello son diferentes
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-4 lg:grid-cols-12">
+        <article class="flex flex-col justify-between rounded-3xl border border-[rgba(14,17,19,0.08)] bg-white p-6 sm:p-8 lg:col-span-7">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.18em] text-sage uppercase">01 · Choose your silhouette</p>
+            <h3 class="mt-3 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.4rem]">Bandana QX <em class="italic">vs.</em> Gorro QX</h3>
+          </div>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <button type="button" data-silhouette="bandana" class="fit-card is-on rounded-2xl border border-[rgba(14,17,19,0.1)] bg-bone p-4 text-left">
+              <span class="font-mono text-[10px] tracking-[0.16em] text-[rgba(14,17,19,0.5)] uppercase">Cobertura</span>
+              <span class="mt-2 block font-display text-[1.6rem] leading-none text-ink">Bandana</span>
+              <span class="mt-3 block text-[13px] leading-relaxed text-[rgba(14,17,19,0.68)]">Mayor cobertura y ajuste más firme, ideal para cabello largo o abundante.</span>
+              <span class="mt-4 block font-mono text-[13px] font-semibold tabular-nums text-sage">$150 MXN</span>
+            </button>
+            <button type="button" data-silhouette="gorro" class="fit-card rounded-2xl border border-[rgba(14,17,19,0.1)] bg-bone p-4 text-left">
+              <span class="font-mono text-[10px] tracking-[0.16em] text-[rgba(14,17,19,0.5)] uppercase">Clásico</span>
+              <span class="mt-2 block font-display text-[1.6rem] leading-none text-ink">Gorro</span>
+              <span class="mt-3 block text-[13px] leading-relaxed text-[rgba(14,17,19,0.68)]">Diseño clásico, cómodo, ligero y fácil de poner.</span>
+              <span class="mt-4 block font-mono text-[13px] font-semibold tabular-nums text-sage">$180 MXN</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between rounded-3xl border border-[rgba(14,17,19,0.08)] bg-ink p-6 text-bone sm:p-8 lg:col-span-5">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.18em] text-[rgba(246,245,241,0.62)] uppercase">02 · Choose your fit</p>
+            <h3 class="mt-3 font-display text-[2rem] leading-none tracking-[-0.03em] sm:text-[2.25rem]">Solo en gorros</h3>
+            <p class="mt-3 text-[13px] leading-relaxed text-[rgba(246,245,241,0.72)]">El fit se elige al agregar un Gorro QX. La bandana tiene un solo ajuste.</p>
+          </div>
+          <div class="mt-8 grid gap-3">
+            <button type="button" data-fit="Classic Fit" class="fit-card is-on rounded-2xl border border-white/15 bg-white/5 p-4 text-left">
+              <span class="block font-display text-[1.45rem] leading-none">Classic Fit</span>
+              <span class="mt-2 block text-[13px] leading-relaxed text-[rgba(246,245,241,0.72)]">Cabello corto, poco volumen o ajuste tradicional.</span>
+            </button>
+            <button type="button" data-fit="Volume Fit" class="fit-card rounded-2xl border border-white/15 bg-white/5 p-4 text-left">
+              <span class="block font-display text-[1.45rem] leading-none">Volume Fit</span>
+              <span class="mt-2 block text-[13px] leading-relaxed text-[rgba(246,245,241,0.72)]">Cabello largo, abundante o rizado, con más espacio sin sacrificar comodidad.</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="rounded-3xl border border-[rgba(14,17,19,0.08)] bg-white p-6 sm:p-8 lg:col-span-12">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div class="max-w-xl">
+              <p class="font-mono text-[11px] tracking-[0.18em] text-cobalt uppercase">03 · Arma tu pedido</p>
+              <h3 class="mt-3 font-display text-[2rem] leading-none tracking-[-0.03em] text-ink sm:text-[2.4rem]">Acumula y envía por IG o WA</h3>
+              <p class="mt-3 max-w-[58ch] text-[14px] leading-relaxed text-[rgba(14,17,19,0.68)]">
+                Agrega todos los gorros y bandanas que quieras al carrito y decide al final si mandas tu resumen por <strong class="font-semibold text-ink">WhatsApp</strong> o <strong class="font-semibold text-ink">Instagram DM (@vertex.sco)</strong>.
+              </p>
+            </div>
+            <a href="#catalogo" class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-sage px-6 text-[13px] font-semibold tracking-[0.05em] text-bone uppercase transition hover:bg-sageDeep">
+              Ir al archivo
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="bg-white py-24 sm:py-32">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="font-mono text-[11px] tracking-[0.2em] text-sage uppercase">The collection</p>
+        <h2 class="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95] tracking-[-0.03em] text-balance text-ink">
+          Creemos que cubir tu cabello debe ser divertido
+        </h2>
+      </div>
+
+      <div id="filters" class="sticky top-[68px] z-30 -mx-4 mt-8 flex gap-2 overflow-x-auto bg-white/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6" role="tablist" aria-label="Filtrar colección">
+        <button type="button" data-cat="all" class="filter-btn shrink-0 rounded-full border border-ink bg-ink px-4 py-2.5 text-[12px] font-semibold text-bone">Todos (40)</button>
+        <button type="button" data-cat="gorro" class="filter-btn shrink-0 rounded-full border border-[rgba(14,17,19,0.12)] bg-bone px-4 py-2.5 text-[12px] font-medium text-[rgba(14,17,19,0.72)]">Gorro QX ($180)</button>
+        <button type="button" data-cat="bandana" class="filter-btn shrink-0 rounded-full border border-[rgba(14,17,19,0.12)] bg-bone px-4 py-2.5 text-[12px] font-medium text-[rgba(14,17,19,0.72)]">Bandana QX ($150)</button>
+        <button type="button" data-cat="limitado" class="filter-btn shrink-0 rounded-full border border-[rgba(14,17,19,0.12)] bg-bone px-4 py-2.5 text-[12px] font-medium text-[rgba(14,17,19,0.72)]">Últimas / Pieza única</button>
+        <button type="button" data-cat="preventa" class="filter-btn shrink-0 rounded-full border border-[rgba(14,17,19,0.12)] bg-bone px-4 py-2.5 text-[12px] font-medium text-[rgba(14,17,19,0.72)]">Preventa GR26</button>
+      </div>
+
+      <div id="grid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <section id="preventa" class="bg-bone py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="relative overflow-hidden rounded-[28px] bg-ink px-6 py-12 text-bone sm:px-12 sm:py-16">
+        <p class="font-mono text-[11px] tracking-[0.22em] text-[rgba(246,245,241,0.58)] uppercase">Temporada Guadalupe Reyes 26</p>
+        <h2 class="mt-4 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.92] tracking-[-0.03em] text-balance">
+          Preventa activa: aparta con el 100 % de pago
+        </h2>
+        <p class="mt-5 max-w-[58ch] text-[15px] leading-relaxed text-[rgba(246,245,241,0.74)]">
+          Los diseños de preventa se apartan con el 100 % de pago y las entregas se realizan <strong class="font-semibold text-bone">después del 07 de enero 27</strong>. Puedes mezclar piezas de stock y preventa en tu mismo carrito.
+        </p>
+        <p class="mt-8 font-mono text-[clamp(1.6rem,4vw,2.4rem)] font-semibold tabular-nums tracking-[-0.03em] text-bone">07 ene 27</p>
+        <button type="button" onclick="document.querySelector('[data-cat=preventa]').click(); document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});" class="cta-glow mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-sage px-6 text-[13px] font-semibold tracking-[0.06em] text-bone uppercase transition hover:bg-sageDeep">
+          Ver diseños de preventa
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="politicas" class="border-t border-[rgba(14,17,19,0.08)] bg-bone py-24 sm:py-32">
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="font-mono text-[11px] tracking-[0.2em] text-sage uppercase">Ready for your first?</p>
+        <h3 class="mt-4 font-display text-[clamp(2rem,4vw,3rem)] leading-[0.95] tracking-[-0.03em] text-ink">Cómo hacer tu pedido</h3>
+        <ol class="mt-8 space-y-5 text-[15px] leading-relaxed text-[rgba(14,17,19,0.74)]">
+          <li><span class="font-mono text-[12px] text-sage">01</span> Agrega todos tus favoritos al carrito (elige Classic o Volume Fit en gorros).</li>
+          <li><span class="font-mono text-[12px] text-sage">02</span> Abre tu carrito y elige enviar tu resumen por <strong class="font-semibold text-ink">WhatsApp</strong> o <strong class="font-semibold text-ink">Instagram DM (@vertex.sco)</strong>.</li>
+          <li><span class="font-mono text-[12px] text-sage">03</span> Recibe la confirmación de disponibilidad y los datos de pago.</li>
+          <li><span class="font-mono text-[12px] text-sage">04</span> Realiza tu pago y deja el resto en nuestras manos.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="font-mono text-[11px] tracking-[0.2em] text-cobalt uppercase">Before you go!</p>
+        <h3 class="mt-4 font-display text-[clamp(2rem,4vw,3rem)] leading-[0.95] tracking-[-0.03em] text-ink">Nuestras políticas</h3>
+        <ul class="mt-8 space-y-5 text-[15px] leading-relaxed text-[rgba(14,17,19,0.74)]">
+          <li>Tu pedido queda confirmado únicamente cuando recibimos tu pago.</li>
+          <li>Enviar un mensaje o DM no garantiza ni reserva tus productos.</li>
+          <li>Las cancelaciones únicamente se aceptan antes de comenzar la confección.</li>
+          <li>Trabajamos bajo disponibilidad del stock; los diseños pueden agotarse sin previo aviso.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-[rgba(14,17,19,0.48)] p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <div class="modal-panel w-full max-w-md translate-y-4 rounded-t-[28px] border border-[rgba(14,17,19,0.08)] bg-bone p-5 opacity-0 shadow-2xl sm:translate-y-0 sm:rounded-[28px] sm:p-6">
+      <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[rgba(14,17,19,0.16)] sm:hidden" aria-hidden="true"></div>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="m-meta" class="font-mono text-[11px] tracking-[0.14em] text-sage uppercase"></p>
+          <h3 id="m-name" class="mt-1 font-display text-[1.8rem] leading-none tracking-[-0.03em] text-ink"></h3>
+        </div>
+        <button type="button" onclick="closeModal()" class="min-h-11 rounded-full border border-[rgba(14,17,19,0.12)] bg-white px-3.5 text-[12px] font-medium text-ink">Cerrar</button>
+      </div>
+
+      <div id="m-img" class="product-shot my-4 flex aspect-[4/5] max-h-72 items-center justify-center overflow-hidden rounded-2xl border border-[rgba(14,17,19,0.08)] bg-white p-3"></div>
+
+      <div id="m-fit-wrap" class="mt-2">
+        <p class="font-mono text-[11px] tracking-[0.14em] text-[rgba(14,17,19,0.55)] uppercase">Elige tu fit · solo Gorro QX</p>
+        <div class="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Fit del gorro">
+          <button type="button" data-modal-fit="Classic Fit" class="fit-card is-on min-h-16 rounded-2xl border border-[rgba(14,17,19,0.12)] bg-white px-3 py-3 text-left">
+            <span class="block text-[13px] font-semibold text-ink">Classic Fit</span>
+            <span class="mt-1 block text-[11px] leading-snug text-[rgba(14,17,19,0.6)]">Corto / poco volumen</span>
+          </button>
+          <button type="button" data-modal-fit="Volume Fit" class="fit-card min-h-16 rounded-2xl border border-[rgba(14,17,19,0.12)] bg-white px-3 py-3 text-left">
+            <span class="block text-[13px] font-semibold text-ink">Volume Fit</span>
+            <span class="mt-1 block text-[11px] leading-snug text-[rgba(14,17,19,0.6)]">Largo / abundante / rizado</span>
+          </button>
+        </div>
+        <select id="m-fit" class="sr-only" tabindex="-1" aria-hidden="true">
+          <option value="Classic Fit">Classic Fit (cabello corto / poco volumen)</option>
+          <option value="Volume Fit">Volume Fit (cabello largo / abundante / rizado)</option>
+        </select>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between">
+        <span class="font-mono text-[11px] tracking-[0.14em] text-[rgba(14,17,19,0.55)] uppercase">Cantidad</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="changeModalQty(-1)" class="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(14,17,19,0.12)] bg-white font-mono text-base text-ink" aria-label="Restar">−</button>
+          <span id="m-qty" class="w-8 text-center font-mono text-sm font-semibold tabular-nums text-ink">1</span>
+          <button type="button" onclick="changeModalQty(1)" class="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(14,17,19,0.12)] bg-white font-mono text-base text-ink" aria-label="Sumar">+</button>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between gap-3 border-t border-[rgba(14,17,19,0.08)] pt-4">
+        <span id="m-price" class="font-mono text-lg font-semibold tabular-nums text-ink"></span>
+        <button type="button" id="m-confirm" class="min-h-12 rounded-full bg-sage px-5 text-[13px] font-semibold tracking-[0.04em] text-bone transition hover:bg-sageDeep">
+          Agregar al carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-[rgba(14,17,19,0.42)] backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="drawer-panel fixed top-0 right-0 z-50 flex h-[100dvh] w-full max-w-md translate-x-full flex-col border-l border-[rgba(14,17,19,0.08)] bg-bone shadow-2xl" aria-label="Carrito de pedido">
+    <div class="flex items-center justify-between border-b border-[rgba(14,17,19,0.08)] px-5 py-4">
+      <div>
+        <p class="font-mono text-[11px] tracking-[0.16em] text-sage uppercase">Tu selección</p>
+        <h2 class="font-display text-[1.6rem] leading-none tracking-[-0.03em] text-ink">Carrito de pedido</h2>
+      </div>
+      <button type="button" onclick="toggleCart(false)" class="min-h-11 rounded-full border border-[rgba(14,17,19,0.12)] bg-white px-4 text-[12px] font-medium text-ink">Cerrar</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto p-5"></div>
+
+    <div class="border-t border-[rgba(14,17,19,0.08)] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div class="mb-3">
+        <label for="customer-note" class="block font-mono text-[11px] tracking-[0.12em] text-[rgba(14,17,19,0.55)] uppercase">Tu nombre o nota (opcional)</label>
+        <input id="customer-note" type="text" placeholder="Ej. Ana López · Toluca" class="mt-1.5 w-full rounded-2xl border border-[rgba(14,17,19,0.12)] bg-bone px-3.5 py-3 text-[14px] text-ink placeholder:text-[rgba(14,17,19,0.38)] focus:border-sage focus:outline-none" />
+      </div>
+
+      <div class="mb-4 flex items-end justify-between gap-3">
+        <div>
+          <p class="text-[13px] text-[rgba(14,17,19,0.68)]"><span id="cart-total-pieces" class="tabular-nums">0</span> pieza(s) acumuladas</p>
+          <button type="button" onclick="clearCart()" class="mt-1 text-[12px] text-[rgba(14,17,19,0.55)] underline decoration-[rgba(14,17,19,0.25)] underline-offset-2 hover:text-ink">Vaciar carrito</button>
+        </div>
+        <div class="text-right">
+          <p class="font-mono text-[10px] tracking-[0.14em] text-[rgba(14,17,19,0.5)] uppercase">Total estimado</p>
+          <p id="cart-total-amount" class="font-mono text-xl font-semibold tabular-nums text-ink">$0 MXN</p>
+        </div>
+      </div>
+
+      <p class="mb-2 font-mono text-[11px] tracking-[0.12em] text-[rgba(14,17,19,0.55)] uppercase">Elige por dónde enviar tu pedido</p>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <button type="button" onclick="checkoutWhatsApp()" class="flex min-h-12 items-center justify-center rounded-full bg-sage px-3 text-[13px] font-semibold text-bone transition hover:bg-sageDeep">
+          Enviar por WhatsApp
+        </button>
+        <button type="button" onclick="checkoutInstagram()" class="flex min-h-12 items-center justify-center rounded-full bg-ink px-3 text-[13px] font-semibold text-bone transition hover:bg-sageDeep">
+          Enviar por IG DM
+        </button>
+      </div>
+      <p id="ig-helper-msg" class="mt-3 hidden rounded-2xl border border-[rgba(45,90,76,0.28)] bg-[rgba(45,90,76,0.08)] p-3 text-[12px] leading-relaxed text-sageDeep">
+        Pedido copiado al portapapeles. Se abrió el chat de @vertex.sco: solo pega el mensaje y envíalo.
+      </p>
+    </div>
+  </aside>
+
+  <button type="button" id="floating-cart-btn" onclick="toggleCart(true)" class="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 hidden min-h-12 items-center gap-2.5 rounded-full border border-[rgba(14,17,19,0.1)] bg-white/90 px-4 py-3 text-[13px] font-semibold text-ink shadow-[0_16px_40px_-18px_rgba(14,17,19,0.45)] backdrop-blur-md">
+    <span class="h-2 w-2 rounded-full bg-sage" aria-hidden="true"></span>
+    <span>Ver pedido (<span id="float-count" class="tabular-nums">0</span>)</span>
+    <span id="float-total" class="font-mono text-[12px] font-semibold tabular-nums text-sage">$0</span>
+  </button>
+
+  <div id="toast" role="status" aria-live="polite" class="toast pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-full border border-[rgba(14,17,19,0.08)] bg-ink px-4 py-2.5 text-[12px] font-medium text-bone opacity-0">
+    Agregado al carrito
+  </div>
+
+  <footer class="border-t border-[rgba(14,17,19,0.08)] bg-ink py-16 text-center text-bone">
+    <div class="mx-auto mb-4 flex items-center justify-center gap-2.5">
+      <span class="flex h-10 w-10 items-center justify-center overflow-hidden">
+        <img src="assets/logos%20-%202.PNG" alt="vtx" class="logo-on-dark h-11 w-11 max-w-none object-contain" />
+      </span>
+      <p class="font-display text-[1.6rem] italic tracking-[-0.03em]">thank u.</p>
+    </div>
+    <p class="mx-auto mt-3 max-w-xl px-6 text-[13px] leading-relaxed text-[rgba(246,245,241,0.72)]">
+      Gracias por confiar en una marca hecha por una estudiante. Cada pieza está confeccionada con el mismo cuidado con el que esperamos que vivas esta nueva etapa. — <span class="font-semibold text-bone">vertex by bea</span>
+    </p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    const CATALOG = [
+      { id: "p08", file: "catálogo vertex(0).png", fileIdx: 0,  name: "Rock Vibes",            type: "gorro",   price: 180, tag: "Últimas piezas", preventa: false },
+      { id: "p09", fileIdx: 1,  name: "Deep Navy",             type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p10", fileIdx: 2,  name: "Snoopy Rock",           type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p11", fileIdx: 3,  name: "Royal Blue",            type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p12", fileIdx: 4,  name: "Skellington",           type: "gorro",   price: 180, tag: "Últimas piezas", preventa: false },
+      { id: "p13", fileIdx: 5,  name: "Sky Blue",              type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p14", fileIdx: 6,  name: "Noche Estrellada",      type: "bandana", price: 150, tag: "Últimas piezas", preventa: false },
+      { id: "p15", fileIdx: 7,  name: "Fresh Mint",            type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p16", fileIdx: 8,  name: "Trama",                 type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p17", fileIdx: 9,  name: "Blush Pink",            type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p18", fileIdx: 10, name: "Ternurines",            type: "gorro",   price: 180, tag: "Pieza única",    preventa: false },
+      { id: "p19", fileIdx: 11, name: "Midnight Black",        type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p20", fileIdx: 12, name: "Care Bears",            type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p21", fileIdx: 13, name: "Love Inlove",           type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p22", fileIdx: 14, name: "Mario Kart",            type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p23", fileIdx: 15, name: "Pink Jungle",           type: "bandana", price: 150, tag: "Últimas piezas", preventa: false },
+      { id: "p24", fileIdx: 16, name: "Jack & Sally",          type: "gorro",   price: 180, tag: "Pieza única",    preventa: false },
+      { id: "p25", fileIdx: 17, name: "Batman M.",             type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p26", fileIdx: 18, name: "Star Wars",             type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p27", fileIdx: 19, name: "Superman",              type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p28", fileIdx: 20, name: "Snoopy & Charlie",      type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p29", fileIdx: 21, name: "Liga de Justicia",      type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p30", fileIdx: 22, name: "Hello Kitty & Friends", type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p31", fileIdx: 23, name: "Spiderman",             type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p32", fileIdx: 24, name: "Batman I.",             type: "gorro",   price: 180, tag: "",               preventa: false },
+      { id: "p33", fileIdx: 25, name: "Paletitas",             type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p34", fileIdx: 26, name: "Fut",                   type: "gorro",   price: 180, tag: "Pieza única",    preventa: false },
+      { id: "p35", fileIdx: 27, name: "Lucha Libre",           type: "bandana", price: 150, tag: "Pieza única",    preventa: false },
+      { id: "p36", fileIdx: 28, name: "Lucha Faces",           type: "bandana", price: 150, tag: "",               preventa: false },
+      { id: "p37", fileIdx: 29, name: "Chicles",               type: "bandana", price: 150, tag: "",               preventa: false },
+
+      { id: "p39", file: "patronaje - 1.PNG",  fileIdx: 30, name: "DeBí TiRaR",     type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p40", file: "patronaje - 2.PNG",  fileIdx: 31, name: "Dulce Pecado",   type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p41", file: "patronaje - 3.PNG",  fileIdx: 32, name: "Love Pups",      type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p42", file: "patronaje - 4.PNG",  fileIdx: 33, name: "Heart Dealer",   type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p43", file: "patronaje - 5.PNG",  fileIdx: 34, name: "Brain Candy",    type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p44", file: "patronaje - 6.PNG",  fileIdx: 35, name: "X-Ray",          type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p45", file: "patronaje - 7.PNG",  fileIdx: 36, name: "Sugar Bear",     type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p46", file: "patronaje - 8.PNG",  fileIdx: 37, name: "Pit Stop",       type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p47", file: "patronaje - 9.PNG",  fileIdx: 38, name: "Blue Hugs",      type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p48", file: "patronaje - 10.PNG", fileIdx: 39, name: "Pink Buzz",      type: "gorro", price: 180, tag: "Preventa GR26", preventa: true }
+    ];
+
+    let currentFilter = "all";
+    let modalQty = 1;
+    let modalFit = "Classic Fit";
+    let cart = JSON.parse(localStorage.getItem("vertex_cart_v1") || "[]");
+
+    function saveCart() {
+      localStorage.setItem("vertex_cart_v1", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function getCandidateUrls(item) {
+      const exts = [CONFIG.imageExt, "png", "PNG", "jpg", "jpeg", "webp"].filter((v, i, a) => a.indexOf(v) === i);
+      if (item.file) {
+        const base = item.file.replace(/\.(jpe?g|png|webp)$/i, "");
+        return [
+          `assets/${encodeURIComponent(item.file)}`,
+          ...exts.map(ext => `assets/${encodeURIComponent(`${base}.${ext}`)}`)
+        ].filter((v, i, a) => a.indexOf(v) === i);
+      }
+      if (item.fileIdx === null || item.fileIdx === undefined) return [];
+      const bases = [`catálogo vertex (${item.fileIdx})`, `catálogo vertex(${item.fileIdx})`];
+      const urls = [];
+      for (const b of bases) {
+        for (const ext of exts) {
+          urls.push(`assets/${encodeURIComponent(`${b}.${ext}`)}`);
+        }
+      }
+      return urls;
+    }
+
+    window.handleImgError = function(imgEl, encodedFallbacks, stroke, label) {
+      const list = JSON.parse(decodeURIComponent(encodedFallbacks));
+      const idx = Number(imgEl.dataset.fallbackIdx || "0");
+      if (idx < list.length) {
+        imgEl.dataset.fallbackIdx = String(idx + 1);
+        imgEl.src = list[idx];
+        return;
+      }
+      imgEl.parentElement.innerHTML = `
+        <div class="text-center">
+          <svg viewBox="0 0 200 105" class="mx-auto w-32" aria-hidden="true">
+            <path d="M28 60 C28 24, 172 24, 172 60 L172 78 L28 78 Z" fill="#FFFFFF" stroke="${stroke}" stroke-width="2"/>
+            <path d="M26 68 Q100 80 174 68 L174 86 Q100 98 26 86 Z" fill="#F6F5F1" stroke="rgba(14,17,19,0.2)" stroke-width="1.5"/>
+          </svg>
+          <span class="mt-1 block font-mono text-[10px] tracking-[0.12em] text-[rgba(14,17,19,0.5)] uppercase">${label}</span>
+        </div>
+      `;
+    };
+
+    function renderMedia(item) {
+      const candidates = getCandidateUrls(item);
+      const stroke = item.preventa ? "#2D5A4C" : (item.type === "bandana" ? "#2D5A4C" : "#0E1113");
+      const label = item.preventa ? "Preventa · próximamente foto" : "Foto pendiente";
+
+      if (candidates.length === 0) {
+        return `
+          <div class="text-center">
+            <svg viewBox="0 0 200 105" class="mx-auto w-32" aria-hidden="true">
+              <path d="M28 60 C28 24, 172 24, 172 60 L172 78 L28 78 Z" fill="#FFFFFF" stroke="${stroke}" stroke-width="2"/>
+              <path d="M26 68 Q100 80 174 68 L174 86 Q100 98 26 86 Z" fill="#F6F5F1" stroke="rgba(14,17,19,0.2)" stroke-width="1.5"/>
+            </svg>
+            <span class="mt-1 block font-mono text-[10px] tracking-[0.12em] text-[rgba(14,17,19,0.5)] uppercase">${label}</span>
+          </div>
+        `;
+      }
+
+      const [first, ...rest] = candidates;
+      const encodedRest = encodeURIComponent(JSON.stringify(rest));
+
+      return `
+        <img
+          src="${first}"
+          alt="${item.name}"
+          loading="lazy"
+          data-fallback-idx="0"
+          class="h-full w-full object-contain"
+          onerror="handleImgError(this, '${encodedRest}', '${stroke}', '${label}')"
+        />
+      `;
+    }
+
+    const FILTER_IDLE = "filter-btn shrink-0 min-h-11 rounded-full border border-[rgba(14,17,19,0.12)] bg-bone px-4 py-2.5 text-[12px] font-medium text-[rgba(14,17,19,0.72)]";
+    const FILTER_ON = "filter-btn shrink-0 min-h-11 rounded-full border border-ink bg-ink px-4 py-2.5 text-[12px] font-semibold text-bone";
+
+    function renderCatalog() {
+      const list = CATALOG.filter(item => {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "gorro") return item.type === "gorro" && !item.preventa;
+        if (currentFilter === "bandana") return item.type === "bandana" && !item.preventa;
+        if (currentFilter === "preventa") return item.preventa;
+        if (currentFilter === "limitado") return Boolean(item.tag) && !item.preventa;
+        return true;
+      });
+
+      document.getElementById("grid").innerHTML = list.map(item => {
+        const badgeStyle = item.preventa
+          ? "border-[rgba(45,90,76,0.28)] bg-[rgba(45,90,76,0.1)] text-sageDeep"
+          : "border-[rgba(14,17,19,0.12)] bg-bone text-ink";
+
+        return `
+          <article class="product-card flex flex-col justify-between rounded-[24px] border border-[rgba(14,17,19,0.08)] bg-bone p-3 sm:p-4">
+            <div>
+              <div class="product-shot relative aspect-[4/5] cursor-pointer overflow-hidden rounded-[18px] border border-[rgba(14,17,19,0.06)] bg-white" onclick="openItemModal('${item.id}')">
+                <div class="absolute inset-0 flex items-center justify-center p-3">
+                  ${renderMedia(item)}
+                </div>
+                ${item.tag ? `<span class="absolute top-3 left-3 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] uppercase ${badgeStyle}">${item.tag}</span>` : ""}
+                <span class="quick-add pointer-events-none absolute inset-x-3 bottom-3 flex min-h-11 items-center justify-center rounded-full bg-ink/90 text-[12px] font-semibold tracking-[0.04em] text-bone">
+                  ${item.type === "gorro" ? "Elegir fit" : "Vista rápida"}
+                </span>
+              </div>
+              <div class="mt-4 flex items-start justify-between gap-3 px-1">
+                <div>
+                  <p class="font-mono text-[10px] tracking-[0.16em] text-[rgba(14,17,19,0.48)] uppercase">${item.type === "gorro" ? "Gorro QX" : "Bandana QX"}</p>
+                  <h3 class="mt-1 font-display text-[1.45rem] leading-none tracking-[-0.03em] text-ink">${item.name}</h3>
+                  <p class="mt-2 max-w-[28ch] text-[12px] leading-relaxed text-[rgba(14,17,19,0.62)]">${item.preventa ? "Preventa GR26 · Entrega después del 07 ene 27" : (item.type === "gorro" ? "Classic Fit o Volume Fit" : "Mayor cobertura y ajuste firme")}</p>
+                </div>
+                <span class="shrink-0 font-mono text-[13px] font-semibold tabular-nums text-ink">$${item.price}</span>
+              </div>
+            </div>
+            <button type="button" onclick="openItemModal('${item.id}')" class="mt-4 flex min-h-12 w-full items-center justify-center rounded-full bg-sage text-[13px] font-semibold text-bone transition hover:bg-sageDeep">
+              ${item.type === "gorro" ? "Elegir fit" : "Agregar"}
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach(b => { b.className = FILTER_IDLE; });
+        btn.className = FILTER_ON;
+        renderCatalog();
+      });
+    });
+
+    function setModalFit(value) {
+      modalFit = value;
+      document.getElementById("m-fit").value = value;
+      document.querySelectorAll("[data-modal-fit]").forEach(btn => {
+        btn.classList.toggle("is-on", btn.dataset.modalFit === value);
+      });
+    }
+
+    document.querySelectorAll("[data-modal-fit]").forEach(btn => {
+      btn.addEventListener("click", () => setModalFit(btn.dataset.modalFit));
+    });
+
+    document.querySelectorAll("[data-silhouette]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-silhouette]").forEach(b => b.classList.remove("is-on"));
+        btn.classList.add("is-on");
+        const cat = btn.dataset.silhouette;
+        const target = document.querySelector(`.filter-btn[data-cat="${cat}"]`);
+        if (target) target.click();
+        document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll("[data-fit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-fit]").forEach(b => b.classList.remove("is-on"));
+        btn.classList.add("is-on");
+        setModalFit(btn.dataset.fit);
+      });
+    });
+
+    function openItemModal(id) {
+      const item = CATALOG.find(i => i.id === id);
+      if (!item) return;
+
+      modalQty = 1;
+      document.getElementById("m-qty").textContent = "1";
+      document.getElementById("m-meta").textContent = `${item.type === "gorro" ? "Gorro QX" : "Bandana QX"}${item.tag ? " · " + item.tag : ""}`;
+      document.getElementById("m-name").textContent = item.name;
+      document.getElementById("m-img").innerHTML = renderMedia(item);
+      document.getElementById("m-price").textContent = `$${item.price} MXN`;
+
+      const fitWrap = document.getElementById("m-fit-wrap");
+      fitWrap.classList.toggle("hidden", item.type !== "gorro");
+      if (item.type === "gorro") setModalFit(modalFit || "Classic Fit");
+
+      document.getElementById("m-confirm").onclick = () => {
+        const fit = item.type === "gorro" ? document.getElementById("m-fit").value : "Único";
+        addToCart(item, fit, modalQty);
+        closeModal();
+      };
+
+      const modal = document.getElementById("modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        const panel = modal.querySelector(".modal-panel");
+        panel.classList.remove("translate-y-4", "opacity-0");
+      });
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("m-qty").textContent = String(modalQty);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("modal");
+      const panel = modal.querySelector(".modal-panel");
+      panel.classList.add("translate-y-4", "opacity-0");
+      window.setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }, 220);
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2200);
+    }
+
+    function addToCart(item, fit, qty) {
+      const key = `${item.id}__${fit}`;
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          key,
+          id: item.id,
+          name: item.name,
+          type: item.type,
+          fit,
+          price: item.price,
+          preventa: item.preventa,
+          qty
+        });
+      }
+      saveCart();
+      showToast(`+ ${qty} ${item.name} agregado al carrito`);
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("cart-backdrop");
+      document.getElementById("ig-helper-msg").classList.add("hidden");
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+        document.body.style.overflow = "hidden";
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+        if (document.getElementById("modal").classList.contains("hidden")) {
+          document.body.style.overflow = "";
+        }
+      }
+    }
+
+    function renderCart() {
+      const totalPieces = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      document.getElementById("cart-badge").textContent = String(totalPieces);
+      document.getElementById("hero-cart-count").textContent = String(totalPieces);
+      document.getElementById("cart-total-pieces").textContent = String(totalPieces);
+      document.getElementById("cart-total-amount").textContent = `$${totalAmount} MXN`;
+
+      const floatBtn = document.getElementById("floating-cart-btn");
+      if (totalPieces > 0) {
+        floatBtn.classList.remove("hidden");
+        floatBtn.classList.add("flex");
+        document.getElementById("float-count").textContent = String(totalPieces);
+        document.getElementById("float-total").textContent = `$${totalAmount}`;
+      } else {
+        floatBtn.classList.add("hidden");
+        floatBtn.classList.remove("flex");
+      }
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-[24px] border border-dashed border-[rgba(14,17,19,0.16)] bg-white p-8 text-center">
+            <p class="font-display text-[1.4rem] leading-none text-ink">Tu carrito está vacío</p>
+            <p class="mt-2 text-[13px] leading-relaxed text-[rgba(14,17,19,0.62)]">Explora el catálogo y acumula tus gorros o bandanas favoritos.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-[rgba(14,17,19,0.08)] bg-white p-3.5">
+          <div class="min-w-0">
+            <p class="font-display text-[1.2rem] leading-none tracking-[-0.02em] text-ink">${item.name}</p>
+            <p class="mt-1.5 font-mono text-[11px] text-[rgba(14,17,19,0.55)]">
+              ${item.type === "gorro" ? `Gorro QX · ${item.fit}` : "Bandana QX"}${item.preventa ? " · Preventa" : ""}
+            </p>
+            <p class="mt-1 font-mono text-[12px] font-semibold tabular-nums text-sage">$${item.price} c/u · $${item.price * item.qty}</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-1">
+            <button type="button" onclick="updateCartQty('${item.key}', -1)" class="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(14,17,19,0.12)] bg-bone font-mono text-sm text-ink" aria-label="Restar">−</button>
+            <span class="w-6 text-center font-mono text-xs font-semibold tabular-nums text-ink">${item.qty}</span>
+            <button type="button" onclick="updateCartQty('${item.key}', 1)" class="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(14,17,19,0.12)] bg-bone font-mono text-sm text-ink" aria-label="Sumar">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildOrderSummary() {
+      const totalPieces = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const note = document.getElementById("customer-note").value.trim();
+
+      const lines = cart.map((item, i) => {
+        const tipo = item.type === "gorro" ? `Gorro QX (${item.fit})` : "Bandana QX";
+        const pre = item.preventa ? " [PREVENTA GR26]" : "";
+        return `${i + 1}. ${item.qty}x ${item.name} — ${tipo}${pre} ($${item.price * item.qty} MXN)`;
+      });
+
+      return [
+        `Hola ${CONFIG.brandName}, quiero confirmar disponibilidad de este pedido:`,
+        note ? `Cliente: ${note}` : null,
+        "",
+        ...lines,
+        "",
+        `Total piezas: ${totalPieces}`,
+        `Total estimado: $${totalAmount} MXN`,
+        "(Entiendo que el pedido se confirma al realizar el pago)."
+      ].filter(Boolean).join("\n");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Agrega al menos un modelo al carrito");
+        return;
+      }
+      const message = buildOrderSummary();
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    async function checkoutInstagram() {
+      if (cart.length === 0) {
+        showToast("Agrega al menos un modelo al carrito");
+        return;
+      }
+      const message = buildOrderSummary();
+      try {
+        await navigator.clipboard.writeText(message);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = message;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      document.getElementById("ig-helper-msg").classList.remove("hidden");
+      window.open(`https://ig.me/m/${CONFIG.instagramHandle}`, "_blank");
+    }
+
+    function bootMotion() {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const bar = document.getElementById("read-bar");
+
+      if (typeof Lenis !== "undefined" && !reduce) {
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        lenis.on("scroll", ({ progress }) => {
+          if (bar) bar.style.transform = `scaleX(${progress})`;
+        });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener("click", (event) => {
+            const id = link.getAttribute("href");
+            if (!id || id === "#") return;
+            const target = document.querySelector(id);
+            if (!target) return;
+            event.preventDefault();
+            lenis.scrollTo(target, { offset: -72 });
+          });
+        });
+      } else {
+        const onScroll = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          const p = h > 0 ? window.scrollY / h : 0;
+          if (bar) bar.style.transform = `scaleX(${p})`;
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+
+      if (typeof gsap !== "undefined" && !reduce) {
+        gsap.to(".line-inner", {
+          y: "0%",
+          duration: 1.05,
+          ease: "power4.out",
+          stagger: 0.12,
+          delay: 0.15
+        });
+        if (typeof ScrollTrigger !== "undefined") {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.utils.toArray("[data-parallax]").forEach(el => {
+            gsap.to(el, {
+              yPercent: 12,
+              ease: "none",
+              scrollTrigger: { trigger: "#inicio", start: "top top", end: "bottom top", scrub: true }
+            });
+          });
+        }
+      } else {
+        document.querySelectorAll(".line-inner").forEach(el => { el.style.transform = "none"; });
+      }
+    }
+
+    renderCatalog();
+    renderCart();
+    bootMotion();
+  </script>
+</body>
+</html>
