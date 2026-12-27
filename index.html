@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -16,19 +16,19 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#0B0F14',
-            surface: '#121821',
-            borderline: '#232D3B',
-            ink: '#F3F6FA',
-            muted: '#9AA7B8',
-            cyanaccent: '#38BDF8',
-            mintaccent: '#14B8A6',
-            lilac: '#C4B5FD'
+            bgpage: '#F8FAFC',
+            surface: '#FFFFFF',
+            borderline: '#E2E8F0',
+            primary: '#0284C7',
+            primaryHover: '#0369A1',
+            accent: '#0D9488',
+            textPrimary: '#0F172A',
+            textSecondary: '#475569'
           },
           fontFamily: {
-            display: ['Montserrat', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
             sans: ['Inter', 'sans-serif'],
-            mono: ['Space Mono', 'monospace']
+            mono: ['JetBrains Mono', 'monospace']
           }
         }
       }
@@ -37,125 +37,157 @@
 
   <style>
     body {
-      background-color: #0B0F14;
-      color: #F3F6FA;
+      background-color: #F8FAFC;
+      color: #0F172A;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
-    .ambient-glow {
-      background: radial-gradient(circle at 50% 30%, rgba(196, 181, 253, 0.14), rgba(56, 189, 248, 0.1) 42%, transparent 72%);
+    .hero-wash {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(2, 132, 199, 0.08), transparent 45%),
+        radial-gradient(circle at 18% 70%, rgba(13, 148, 136, 0.07), transparent 48%);
     }
     .card-hover {
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .card-hover:hover {
-      transform: translateY(-4px);
-      border-color: rgba(196, 181, 253, 0.6);
-      box-shadow: 0 18px 36px -16px rgba(196, 181, 253, 0.22);
+      transform: translateY(-3px);
+      border-color: rgba(2, 132, 199, 0.35);
+      box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.16);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Limpia el fondo gris claro de los PNG en superficies blancas */
+    .logo-ink {
+      mix-blend-mode: multiply;
+      filter: contrast(1.35) brightness(0.92);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-lilac selection:text-obsidian">
+<body class="antialiased selection:bg-primary/15 selection:text-primaryHover">
 
   <!-- =========================================================
-       CONFIGURACIÓN RÁPIDA (EDITA AQUÍ TU WHATSAPP Y EXTENSIÓN)
+       CONFIGURACIÓN RÁPIDA
        ========================================================= -->
   <script>
     const CONFIG = {
-      whatsappNumber: "527291763310", // Cambia por 52 + tus 10 dígitos
+      whatsappNumber: "527291763310",
       instagramHandle: "vertex.sco",
       brandName: "vertex",
-      imageExt: "png" // Cambia a "png" o "webp" si tus fotos tienen otra extensión
+      imageExt: "jpg",
+      isotipoLogo: "assets/logos%20-%202.PNG",
+      wordmarkLogo: "assets/logos%20-%201.PNG"
     };
   </script>
 
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 border-b border-borderline/80 bg-obsidian/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-lilac/40 bg-lilac/10 font-mono text-sm font-bold text-lilac">v</span>
-        <div class="leading-tight">
-          <span class="font-display text-base font-extrabold tracking-tight text-lilac">vertex</span>
-          <span class="ml-1.5 font-mono text-[10px] text-muted">ARCHIVO 26</span>
+  <header class="sticky top-0 z-40 border-b border-borderline bg-surface/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+      <a href="#" class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-borderline bg-surface">
+          <img
+            src="assets/logos%20-%202.PNG"
+            alt="vtx"
+            class="logo-ink h-12 w-12 max-w-none object-contain"
+          />
+        </div>
+        <div class="flex h-9 w-[108px] shrink-0 items-center overflow-hidden sm:w-[124px]">
+          <img
+            src="assets/logos%20-%201.PNG"
+            alt="vertex"
+            class="logo-ink h-20 w-auto max-w-none -translate-y-1 object-cover object-top"
+          />
         </div>
       </a>
 
-      <nav class="hidden items-center gap-6 text-sm text-muted md:flex">
-        <a href="#guia" class="transition hover:text-ink">Silueta y Fit</a>
-        <a href="#catalogo" class="transition hover:text-ink">Colección (40)</a>
-        <a href="#preventa" class="transition hover:text-ink">Preventa GR26</a>
-        <a href="#politicas" class="transition hover:text-ink">Políticas</a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-textSecondary md:flex">
+        <a href="#guia" class="transition hover:text-textPrimary">Silueta y Fit</a>
+        <a href="#catalogo" class="transition hover:text-textPrimary">Colección (40)</a>
+        <a href="#preventa" class="transition hover:text-textPrimary">Preventa GR26</a>
+        <a href="#politicas" class="transition hover:text-textPrimary">Políticas</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="https://instagram.com/vertex.sco" target="_blank" rel="noopener" class="rounded-lg border border-borderline bg-surface px-3 py-2 text-xs text-ink transition hover:border-lilac/60">
+      <div class="flex items-center gap-2.5">
+        <a href="https://instagram.com/vertex.sco" target="_blank" rel="noopener" class="hidden rounded-xl border border-borderline bg-bgpage px-3.5 py-2 text-xs font-medium text-textPrimary transition hover:border-primary/40 hover:text-primary sm:inline-block">
           @vertex.sco
         </a>
-        <button onclick="openWA('Hola vertex, vengo del catálogo web y quiero consultar disponibilidad.')" class="rounded-lg bg-cyanaccent px-3.5 py-2 text-xs font-bold text-obsidian transition hover:brightness-110">
-          WhatsApp
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-primaryHover">
+          <span>Carrito</span>
+          <span id="cart-badge" class="tabular-nums rounded-md bg-white/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-white">0</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- HERO -->
-  <section class="relative overflow-hidden border-b border-borderline/70 py-16 md:py-24">
-    <div class="ambient-glow pointer-events-none absolute inset-0"></div>
+  <section class="hero-wash relative overflow-hidden border-b border-borderline py-16 md:py-24">
     <div class="relative mx-auto max-w-6xl px-5">
-      <p class="font-mono text-xs tracking-widest text-lilac uppercase">Archivo · Collection 26 · Your next first starts here</p>
-      <h1 class="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.06] sm:text-6xl">
-        vertex <span class="bg-gradient-to-r from-lilac via-cyanaccent to-mintaccent bg-clip-text text-transparent">made for every shift.</span>
-      </h1>
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+      <div class="inline-flex items-center gap-2 rounded-full border border-borderline bg-surface px-3.5 py-1.5 text-xs font-medium text-textSecondary shadow-2xs">
+        <span class="h-2 w-2 rounded-full bg-accent"></span>
+        <span>· Collection 26 · Your next first starts here</span>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <div class="overflow-hidden rounded-2xl border border-borderline bg-surface px-5 py-3 shadow-2xs">
+          <img src="assets/logos%20-%201.PNG" alt="vertex — made for every shift" class="logo-ink h-20 w-auto object-contain sm:h-24" />
+        </div>
+        <span class="rounded-xl border border-primary/20 bg-primary/10 px-3 py-1.5 font-mono text-xs font-semibold text-primary">
+          ARCHIVO QX
+        </span>
+      </div>
+
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-textSecondary sm:text-lg">
         Everyone remembers their firsts. Nosotros tampoco olvidamos las nuestras: tu primer semestre, tus primeras prácticas, tu primera guardia y todo lo que vendrá después.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="#catalogo" class="rounded-xl bg-lilac px-6 py-3.5 text-sm font-bold text-obsidian transition hover:brightness-110">
+        <a href="#catalogo" class="rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-primaryHover">
           Explorar colección (40)
         </a>
-        <a href="#guia" class="rounded-xl border border-borderline bg-surface px-6 py-3.5 text-sm font-medium text-ink transition hover:border-cyanaccent/50">
-          01 · Elige tu silueta y fit
-        </a>
-        <div class="rounded-xl border border-borderline bg-obsidian/80 px-4 py-3 font-mono text-xs text-muted">
-          Gorro QX: <strong class="text-ink">$180</strong> · Bandana QX: <strong class="text-ink">$150</strong>
+        <button onclick="toggleCart(true)" class="rounded-xl border border-borderline bg-surface px-6 py-3.5 text-sm font-semibold text-textPrimary transition hover:border-primary/40 hover:bg-bgpage">
+          Ver mi carrito (<span id="hero-cart-count" class="tabular-nums">0</span>)
+        </button>
+        <div class="tabular-nums rounded-xl border border-borderline bg-surface px-4 py-3 text-xs text-textSecondary">
+          Gorro QX: <strong class="font-semibold text-textPrimary">$180</strong> · Bandana QX: <strong class="font-semibold text-textPrimary">$150</strong>
         </div>
       </div>
     </div>
   </section>
 
   <!-- GUÍA 01, 02, 03 -->
-  <section id="guia" class="border-b border-borderline/70 bg-surface/35 py-16">
+  <section id="guia" class="border-b border-borderline bg-bgpage py-16">
     <div class="mx-auto max-w-6xl px-5">
       <div class="max-w-2xl">
-        <p class="font-mono text-xs tracking-widest text-cyanaccent uppercase">Your before first shift</p>
-        <h2 class="mt-2 font-display text-3xl font-bold">Cada persona y cada cabello son diferentes</h2>
+        <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Your before first shift</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-textPrimary">Cada persona y cada cabello son diferentes</h2>
       </div>
 
       <div class="mt-9 grid gap-6 md:grid-cols-3">
-        <div class="rounded-2xl border border-borderline bg-surface p-6">
-          <p class="font-mono text-xs text-lilac">01. CHOOSE YOUR SILHOUETTE</p>
-          <h3 class="mt-3 font-display text-lg font-bold">Bandana QX vs. Gorro QX</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            <strong class="text-ink">Bandana ($150):</strong> mayor cobertura y ajuste más firme, ideal para cabello largo o abundante.
-            <strong class="text-ink">Gorro ($180):</strong> diseño clásico, cómodo, ligero y fácil de poner.
+        <div class="rounded-2xl border border-borderline bg-surface p-6 shadow-2xs">
+          <p class="font-mono text-xs font-semibold text-primary">01. CHOOSE YOUR SILHOUETTE</p>
+          <h3 class="mt-3 font-display text-lg font-bold text-textPrimary">Bandana QX vs. Gorro QX</h3>
+          <p class="mt-2 text-sm leading-relaxed text-textSecondary">
+            <strong class="font-semibold text-textPrimary">Bandana ($150):</strong> mayor cobertura y ajuste más firme, ideal para cabello largo o abundante.
+            <strong class="font-semibold text-textPrimary">Gorro ($180):</strong> diseño clásico, cómodo, ligero y fácil de poner.
           </p>
         </div>
 
-        <div class="rounded-2xl border border-borderline bg-surface p-6">
-          <p class="font-mono text-xs text-cyanaccent">02. CHOOSE YOUR FIT (SOLO GORROS)</p>
-          <h3 class="mt-3 font-display text-lg font-bold">Classic Fit vs. Volume Fit</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            <strong class="text-ink">Classic Fit:</strong> para cabello corto, poco volumen o ajuste tradicional.
-            <strong class="text-ink">Volume Fit:</strong> para cabello largo, abundante o rizado con más espacio sin sacrificar comodidad.
+        <div class="rounded-2xl border border-borderline bg-surface p-6 shadow-2xs">
+          <p class="font-mono text-xs font-semibold text-accent">02. CHOOSE YOUR FIT (SOLO GORROS)</p>
+          <h3 class="mt-3 font-display text-lg font-bold text-textPrimary">Classic Fit vs. Volume Fit</h3>
+          <p class="mt-2 text-sm leading-relaxed text-textSecondary">
+            <strong class="font-semibold text-textPrimary">Classic Fit:</strong> para cabello corto, poco volumen o ajuste tradicional.
+            <strong class="font-semibold text-textPrimary">Volume Fit:</strong> para cabello largo, abundante o rizado con más espacio sin sacrificar comodidad.
           </p>
         </div>
 
-        <div class="rounded-2xl border border-borderline bg-surface p-6">
-          <p class="font-mono text-xs text-mintaccent">03. PICK YOUR FAVORITE PRINT</p>
-          <h3 class="mt-3 font-display text-lg font-bold">Elige el que más se parezca a ti</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            ¿Aún no sabes cuál elegir? Escríbenos por Instagram (<span class="text-ink">@vertex.sco</span>) o WhatsApp y te ayudamos.
+        <div class="rounded-2xl border border-borderline bg-surface p-6 shadow-2xs">
+          <p class="font-mono text-xs font-semibold text-primaryHover">03. ARMA TU PEDIDO</p>
+          <h3 class="mt-3 font-display text-lg font-bold text-textPrimary">Acumula y envía por IG o WA</h3>
+          <p class="mt-2 text-sm leading-relaxed text-textSecondary">
+            Agrega todos los gorros y bandanas que quieras al carrito y decide al final si mandas tu resumen por <strong class="font-semibold text-textPrimary">WhatsApp</strong> o <strong class="font-semibold text-textPrimary">Instagram DM (@vertex.sco)</strong>.
           </p>
         </div>
       </div>
@@ -166,16 +198,16 @@
   <section id="catalogo" class="mx-auto max-w-6xl px-5 py-16">
     <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
       <div>
-        <p class="font-mono text-xs tracking-widest text-mintaccent uppercase">The collection</p>
-        <h2 class="mt-1 font-display text-3xl font-bold">No creemos que cubrir tu cabello tenga que ser aburrido</h2>
+        <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">The collection</p>
+        <h2 class="mt-1 font-display text-3xl font-bold tracking-tight text-textPrimary">No creemos que cubrir tu cabello tenga que ser aburrido</h2>
       </div>
 
       <div class="flex flex-wrap gap-2" id="filters">
-        <button data-cat="all" class="filter-btn rounded-lg border border-lilac bg-lilac/15 px-3.5 py-2 text-xs font-semibold text-lilac">Todos (40)</button>
-        <button data-cat="gorro" class="filter-btn rounded-lg border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-muted hover:text-ink">Gorro QX ($180)</button>
-        <button data-cat="bandana" class="filter-btn rounded-lg border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-muted hover:text-ink">Bandana QX ($150)</button>
-        <button data-cat="limitado" class="filter-btn rounded-lg border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-muted hover:text-ink">Últimas / Pieza única</button>
-        <button data-cat="preventa" class="filter-btn rounded-lg border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-muted hover:text-ink">Preventa GR26</button>
+        <button data-cat="all" class="filter-btn rounded-xl border border-primary bg-primary px-3.5 py-2 text-xs font-semibold text-white shadow-2xs">Todos (40)</button>
+        <button data-cat="gorro" class="filter-btn rounded-xl border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-textSecondary hover:border-primary/40 hover:text-textPrimary">Gorro QX ($180)</button>
+        <button data-cat="bandana" class="filter-btn rounded-xl border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-textSecondary hover:border-primary/40 hover:text-textPrimary">Bandana QX ($150)</button>
+        <button data-cat="limitado" class="filter-btn rounded-xl border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-textSecondary hover:border-primary/40 hover:text-textPrimary">Últimas / Pieza única</button>
+        <button data-cat="preventa" class="filter-btn rounded-xl border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-textSecondary hover:border-primary/40 hover:text-textPrimary">Preventa GR26</button>
       </div>
     </div>
 
@@ -184,42 +216,40 @@
 
   <!-- PREVENTA GUADALUPE REYES 26 -->
   <section id="preventa" class="mx-auto max-w-6xl px-5 pb-16">
-    <div class="relative overflow-hidden rounded-3xl border border-lilac/40 bg-surface p-8 sm:p-10">
-      <div class="ambient-glow pointer-events-none absolute inset-0"></div>
+    <div class="relative overflow-hidden rounded-3xl border border-accent/30 bg-surface p-8 shadow-2xs sm:p-10">
       <div class="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div class="max-w-2xl">
-          <p class="font-mono text-xs tracking-widest text-lilac uppercase">Temporada Guadalupe Reyes 26</p>
-          <h2 class="mt-2 font-display text-2xl font-bold sm:text-3xl">Preventa activa: aparta con el 100 % de pago</h2>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            Los diseños de preventa se apartan con el 100 % de pago y las entregas se realizan <strong class="text-ink">después del 07 de enero 27</strong>. Gracias por ser parte de cada lanzamiento de vertex &lt;3.
+          <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Temporada Guadalupe Reyes 26</p>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-textPrimary sm:text-3xl">Preventa activa: aparta con el 100 % de pago</h2>
+          <p class="mt-2 text-sm leading-relaxed text-textSecondary">
+            Los diseños de preventa se apartan con el 100 % de pago y las entregas se realizan <strong class="font-semibold text-textPrimary">después del 07 de enero 27</strong>. Puedes mezclar piezas de stock y preventa en tu mismo carrito.
           </p>
         </div>
-        <button onclick="openWA('Hola vertex, quiero apartar un diseño de Preventa Guadalupe Reyes 26 (100% de pago, entrega después del 07 de enero 27).')" class="rounded-xl bg-lilac px-6 py-3.5 text-sm font-bold text-obsidian transition hover:brightness-110">
-          Apartar preventa
+        <button onclick="document.querySelector('[data-cat=preventa]').click(); document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});" class="rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-95">
+          Ver diseños de preventa
         </button>
       </div>
     </div>
   </section>
 
   <!-- PROCESO Y POLÍTICAS -->
-  <section id="politicas" class="border-t border-borderline/70 bg-surface/35 py-16">
+  <section id="politicas" class="border-t border-borderline bg-bgpage py-16">
     <div class="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-2">
-      <div class="rounded-2xl border border-borderline bg-surface p-7">
-        <p class="font-mono text-xs tracking-widest text-cyanaccent uppercase">Ready for your first?</p>
-        <h3 class="mt-2 font-display text-2xl font-bold">Cómo hacer tu pedido</h3>
-        <ol class="mt-5 space-y-3 text-sm text-muted">
-          <li><strong class="text-ink">1.</strong> Encuentra tus favoritos en nuestro catálogo.</li>
-          <li><strong class="text-ink">2.</strong> Elige tus diseños y revisa su disponibilidad.</li>
-          <li><strong class="text-ink">3.</strong> Escríbenos por WhatsApp o DM (<span class="text-ink">@vertex.sco</span>).</li>
-          <li><strong class="text-ink">4.</strong> Recibe la confirmación de tu pedido y los datos de pago.</li>
-          <li><strong class="text-ink">5.</strong> Realiza tu pago y deja el resto en nuestras manos.</li>
+      <div class="rounded-2xl border border-borderline bg-surface p-7 shadow-2xs">
+        <p class="font-mono text-xs font-semibold tracking-wider text-primary uppercase">Ready for your first?</p>
+        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-textPrimary">Cómo hacer tu pedido</h3>
+        <ol class="mt-5 space-y-3 text-sm leading-relaxed text-textSecondary">
+          <li><strong class="font-semibold text-textPrimary">1.</strong> Agrega todos tus favoritos al carrito (elige Classic o Volume Fit en gorros).</li>
+          <li><strong class="font-semibold text-textPrimary">2.</strong> Abre tu carrito y elige enviar tu resumen por <strong class="font-semibold text-textPrimary">WhatsApp</strong> o <strong class="font-semibold text-textPrimary">Instagram DM (@vertex.sco)</strong>.</li>
+          <li><strong class="font-semibold text-textPrimary">3.</strong> Recibe la confirmación de disponibilidad y los datos de pago.</li>
+          <li><strong class="font-semibold text-textPrimary">4.</strong> Realiza tu pago y deja el resto en nuestras manos.</li>
         </ol>
       </div>
 
-      <div class="rounded-2xl border border-borderline bg-surface p-7">
-        <p class="font-mono text-xs tracking-widest text-mintaccent uppercase">Before you go!</p>
-        <h3 class="mt-2 font-display text-2xl font-bold">Nuestras políticas</h3>
-        <ul class="mt-5 space-y-3 text-sm text-muted">
+      <div class="rounded-2xl border border-borderline bg-surface p-7 shadow-2xs">
+        <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Before you go!</p>
+        <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-textPrimary">Nuestras políticas</h3>
+        <ul class="mt-5 space-y-3 text-sm leading-relaxed text-textSecondary">
           <li>• Tu pedido queda confirmado únicamente cuando recibimos tu pago.</li>
           <li>• Enviar un mensaje o DM no garantiza ni reserva tus productos.</li>
           <li>• Las cancelaciones únicamente se aceptan antes de comenzar la confección.</li>
@@ -229,47 +259,118 @@
     </div>
   </section>
 
-  <!-- MODAL DE PEDIDO -->
-  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl border border-borderline bg-surface p-6">
-      <div class="flex items-start justify-between">
+  <!-- MODAL PARA ELEGIR FIT Y AGREGAR AL CARRITO -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-textPrimary/45 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl border border-borderline bg-surface p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
         <div>
-          <p id="m-meta" class="font-mono text-xs text-cyanaccent"></p>
-          <h3 id="m-name" class="font-display text-xl font-bold"></h3>
+          <p id="m-meta" class="font-mono text-xs font-semibold text-accent"></p>
+          <h3 id="m-name" class="font-display text-xl font-bold text-textPrimary"></h3>
         </div>
-        <button onclick="closeModal()" class="rounded-lg border border-borderline px-2.5 py-1 text-xs text-muted hover:text-ink">Cerrar</button>
+        <button onclick="closeModal()" class="rounded-lg border border-borderline bg-bgpage px-2.5 py-1 text-xs font-medium text-textSecondary hover:text-textPrimary">Cerrar</button>
       </div>
 
-      <div id="m-img" class="my-4 flex h-52 items-center justify-center overflow-hidden rounded-xl border border-borderline bg-obsidian p-2"></div>
+      <div id="m-img" class="my-4 flex h-52 items-center justify-center overflow-hidden rounded-xl border border-borderline bg-bgpage p-2"></div>
 
       <div id="m-fit-wrap" class="mt-3">
-        <label class="block font-mono text-xs text-muted">02. ELIGE TU FIT (SOLO GORRO QX)</label>
-        <select id="m-fit" class="mt-1.5 w-full rounded-xl border border-borderline bg-obsidian px-3 py-2.5 text-sm text-ink">
+        <label class="block font-mono text-xs font-medium text-textSecondary">02. ELIGE TU FIT (SOLO GORRO QX)</label>
+        <select id="m-fit" class="mt-1.5 w-full rounded-xl border border-borderline bg-bgpage px-3 py-2.5 text-sm text-textPrimary focus:border-primary focus:outline-none">
           <option value="Classic Fit">Classic Fit (cabello corto / poco volumen)</option>
           <option value="Volume Fit">Volume Fit (cabello largo / abundante / rizado)</option>
         </select>
       </div>
 
+      <div class="mt-4 flex items-center justify-between">
+        <span class="font-mono text-xs font-medium text-textSecondary">CANTIDAD</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="changeModalQty(-1)" class="h-8 w-8 rounded-lg border border-borderline bg-bgpage font-mono text-sm text-textPrimary hover:border-primary">-</button>
+          <span id="m-qty" class="tabular-nums w-6 text-center font-mono text-sm font-semibold text-textPrimary">1</span>
+          <button type="button" onclick="changeModalQty(1)" class="h-8 w-8 rounded-lg border border-borderline bg-bgpage font-mono text-sm text-textPrimary hover:border-primary">+</button>
+        </div>
+      </div>
+
       <div class="mt-5 flex items-center justify-between border-t border-borderline pt-4">
-        <span id="m-price" class="font-mono text-lg font-bold text-lilac"></span>
-        <button id="m-confirm" class="rounded-xl bg-cyanaccent px-5 py-2.5 text-sm font-bold text-obsidian hover:brightness-110">
-          Pedir por WhatsApp
+        <span id="m-price" class="tabular-nums font-mono text-lg font-bold text-primary"></span>
+        <button id="m-confirm" class="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primaryHover">
+          Agregar al carrito +
         </button>
       </div>
     </div>
   </div>
 
+  <!-- DRAWER LATERAL DEL CARRITO ACUMULATIVO -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-textPrimary/40 backdrop-blur-xs"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col border-l border-borderline bg-surface shadow-2xl transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-borderline px-5 py-4">
+      <div>
+        <p class="font-mono text-[11px] font-semibold text-accent uppercase">Tu selección</p>
+        <h2 class="font-display text-lg font-bold text-textPrimary">Carrito de pedido</h2>
+      </div>
+      <button onclick="toggleCart(false)" class="rounded-lg border border-borderline bg-bgpage px-3 py-1.5 text-xs font-medium text-textSecondary hover:text-textPrimary">Cerrar</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto bg-bgpage/60 p-5"></div>
+
+    <div class="border-t border-borderline bg-surface p-5">
+      <div class="mb-3">
+        <label for="customer-note" class="block font-mono text-[11px] font-medium text-textSecondary">TU NOMBRE O NOTA (OPCIONAL)</label>
+        <input id="customer-note" type="text" placeholder="Ej. Ana López · Toluca" class="mt-1 w-full rounded-xl border border-borderline bg-bgpage px-3 py-2 text-xs text-textPrimary placeholder:text-textSecondary/60 focus:border-primary focus:outline-none" />
+      </div>
+
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <p class="tabular-nums text-xs text-textSecondary"><span id="cart-total-pieces">0</span> pieza(s) acumuladas</p>
+          <button onclick="clearCart()" class="mt-0.5 text-[11px] text-textSecondary underline hover:text-textPrimary">Vaciar carrito</button>
+        </div>
+        <div class="text-right">
+          <p class="font-mono text-[11px] text-textSecondary">TOTAL ESTIMADO</p>
+          <p id="cart-total-amount" class="tabular-nums font-mono text-xl font-bold text-primary">$0 MXN</p>
+        </div>
+      </div>
+
+      <p class="mb-2 font-mono text-[11px] font-medium text-textSecondary uppercase">Elige por dónde enviar tu pedido:</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="checkoutWhatsApp()" class="flex items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-3 text-xs font-semibold text-white transition hover:brightness-95">
+          <span>Enviar por WhatsApp</span>
+        </button>
+        <button onclick="checkoutInstagram()" class="flex items-center justify-center gap-1.5 rounded-xl bg-primary px-3 py-3 text-xs font-semibold text-white transition hover:bg-primaryHover">
+          <span>Enviar por IG DM</span>
+        </button>
+      </div>
+      <p id="ig-helper-msg" class="mt-2 hidden rounded-lg border border-accent/30 bg-accent/10 p-2 text-[11px] font-medium text-accent">
+        ✓ Pedido copiado al portapapeles. Se abrió el chat de @vertex.sco: solo pega el mensaje y envíalo.
+      </p>
+    </div>
+  </aside>
+
+  <!-- BOTÓN FLOTANTE DEL CARRITO EN MÓVIL -->
+  <button id="floating-cart-btn" onclick="toggleCart(true)" class="fixed right-5 bottom-5 z-40 hidden items-center gap-2.5 rounded-full border border-borderline bg-surface px-5 py-3.5 text-xs font-semibold text-textPrimary shadow-xl transition hover:border-primary">
+    <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+    <span>Ver pedido (<span id="float-count" class="tabular-nums">0</span>)</span>
+    <span id="float-total" class="tabular-nums font-mono text-primary">$0</span>
+  </button>
+
+  <!-- TOAST -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-accent/30 bg-surface px-4 py-2.5 text-xs font-semibold text-textPrimary opacity-0 shadow-lg transition-all duration-300">
+    Agregado al carrito
+  </div>
+
   <!-- FOOTER -->
-  <footer class="border-t border-borderline/70 py-10 text-center">
-    <p class="font-display text-base font-bold text-ink">thank u.</p>
-    <p class="mx-auto mt-2 max-w-xl px-5 text-xs leading-relaxed text-muted">
-      Gracias por confiar en una marca hecha por una estudiante. Cada pieza está confeccionada con el mismo cuidado con el que esperamos que vivas esta nueva etapa. — <span class="text-lilac">vertex by bea</span>
+  <footer class="border-t border-borderline bg-surface py-10 text-center">
+    <div class="mx-auto mb-3 flex items-center justify-center gap-2.5">
+      <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg">
+        <img src="assets/logos%20-%202.PNG" alt="vtx" class="logo-ink h-11 w-11 max-w-none object-contain" />
+      </div>
+      <p class="font-display text-base font-bold text-textPrimary">thank u.</p>
+    </div>
+    <p class="mx-auto mt-2 max-w-xl px-5 text-xs leading-relaxed text-textSecondary">
+      Gracias por confiar en una marca hecha por una estudiante. Cada pieza está confeccionada con el mismo cuidado con el que esperamos que vivas esta nueva etapa. — <span class="font-semibold text-primary">vertex by bea</span>
     </p>
   </footer>
 
   <script>
     const CATALOG = [
-      { id: "p08", fileIdx: 0,  name: "Rock Vibes",            type: "gorro",   price: 180, tag: "Últimas piezas", preventa: false },
+      { id: "p08", file: "catálogo vertex(0).jpg", fileIdx: 0,  name: "Rock Vibes",            type: "gorro",   price: 180, tag: "Últimas piezas", preventa: false },
       { id: "p09", fileIdx: 1,  name: "Deep Navy",             type: "gorro",   price: 180, tag: "",               preventa: false },
       { id: "p10", fileIdx: 2,  name: "Snoopy Rock",           type: "gorro",   price: 180, tag: "",               preventa: false },
       { id: "p11", fileIdx: 3,  name: "Royal Blue",            type: "gorro",   price: 180, tag: "",               preventa: false },
@@ -300,49 +401,95 @@
       { id: "p36", fileIdx: 28, name: "Lucha Faces",           type: "bandana", price: 150, tag: "",               preventa: false },
       { id: "p37", fileIdx: 29, name: "Chicles",               type: "bandana", price: 150, tag: "",               preventa: false },
 
-      // Preventa Guadalupe Reyes 26 (cuando tengas sus fotos, cambia null por 30, 31, etc.)
-      { id: "p39", fileIdx: null, name: "DeBí TiRAR MáS FOToS", type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p40", fileIdx: null, name: "Dulce Pecado",         type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p41", fileIdx: null, name: "Love Pups",            type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p42", fileIdx: null, name: "Heart Dealer",         type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p43", fileIdx: null, name: "Brain Candy",          type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p44", fileIdx: null, name: "X-Ray",                type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p45", fileIdx: null, name: "Sugar Bear",           type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p46", fileIdx: null, name: "Pit Stop",             type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p47", fileIdx: null, name: "Blue Hugs",            type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
-      { id: "p48", fileIdx: null, name: "Pink Buzz",            type: "gorro", price: 180, tag: "Preventa GR26", preventa: true }
+      // Preventa Guadalupe Reyes 26
+      { id: "p39", file: "patronaje - 1.PNG",  fileIdx: 30, name: "DeBí TiRaR",     type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p40", file: "patronaje - 2.PNG",  fileIdx: 31, name: "Dulce Pecado",   type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p41", file: "patronaje - 3.PNG",  fileIdx: 32, name: "Love Pups",      type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p42", file: "patronaje - 4.PNG",  fileIdx: 33, name: "Heart Dealer",   type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p43", file: "patronaje - 5.PNG",  fileIdx: 34, name: "Brain Candy",    type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p44", file: "patronaje - 6.PNG",  fileIdx: 35, name: "X-Ray",          type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p45", file: "patronaje - 7.PNG",  fileIdx: 36, name: "Sugar Bear",     type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p46", file: "patronaje - 8.PNG",  fileIdx: 37, name: "Pit Stop",       type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p47", file: "patronaje - 9.PNG",  fileIdx: 38, name: "Blue Hugs",      type: "gorro", price: 180, tag: "Preventa GR26", preventa: true },
+      { id: "p48", file: "patronaje - 10.PNG", fileIdx: 39, name: "Pink Buzz",      type: "gorro", price: 180, tag: "Preventa GR26", preventa: true }
     ];
 
     let currentFilter = "all";
+    let modalQty = 1;
+    let cart = JSON.parse(localStorage.getItem("vertex_cart_v1") || "[]");
 
-    function getAssetUrl(item) {
-      if (item.fileIdx === null || item.fileIdx === undefined) return "";
-      const filename = `catálogo vertex (${item.fileIdx}).${CONFIG.imageExt}`;
-      return `assets/${encodeURIComponent(filename)}`;
+    function saveCart() {
+      localStorage.setItem("vertex_cart_v1", JSON.stringify(cart));
+      renderCart();
     }
 
-    function renderMedia(item) {
-      const src = getAssetUrl(item);
-      const stroke = item.preventa ? "#C4B5FD" : (item.type === "bandana" ? "#14B8A6" : "#38BDF8");
-      const fallback = `
+    function getCandidateUrls(item) {
+      const exts = [CONFIG.imageExt, "jpg", "jpeg", "png", "PNG", "webp"].filter((v, i, a) => a.indexOf(v) === i);
+      if (item.file) {
+        const base = item.file.replace(/\.(jpe?g|png|webp)$/i, "");
+        return [
+          `assets/${encodeURIComponent(item.file)}`,
+          ...exts.map(ext => `assets/${encodeURIComponent(`${base}.${ext}`)}`)
+        ].filter((v, i, a) => a.indexOf(v) === i);
+      }
+      if (item.fileIdx === null || item.fileIdx === undefined) return [];
+      const bases = [`catálogo vertex (${item.fileIdx})`, `catálogo vertex(${item.fileIdx})`];
+      const urls = [];
+      for (const b of bases) {
+        for (const ext of exts) {
+          urls.push(`assets/${encodeURIComponent(`${b}.${ext}`)}`);
+        }
+      }
+      return urls;
+    }
+
+    window.handleImgError = function(imgEl, encodedFallbacks, stroke, label) {
+      const list = JSON.parse(decodeURIComponent(encodedFallbacks));
+      const idx = Number(imgEl.dataset.fallbackIdx || "0");
+      if (idx < list.length) {
+        imgEl.dataset.fallbackIdx = String(idx + 1);
+        imgEl.src = list[idx];
+        return;
+      }
+      imgEl.parentElement.innerHTML = `
         <div class="text-center">
           <svg viewBox="0 0 200 105" class="mx-auto w-32">
-            <path d="M28 60 C28 24, 172 24, 172 60 L172 78 L28 78 Z" fill="#151E2B" stroke="${stroke}" stroke-width="2"/>
-            <path d="M26 68 Q100 80 174 68 L174 86 Q100 98 26 86 Z" fill="#0D131C" stroke="#2B3748" stroke-width="1.5"/>
+            <path d="M28 60 C28 24, 172 24, 172 60 L172 78 L28 78 Z" fill="#FFFFFF" stroke="${stroke}" stroke-width="2"/>
+            <path d="M26 68 Q100 80 174 68 L174 86 Q100 98 26 86 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
           </svg>
-          <span class="mt-1 block font-mono text-[10px] text-muted">${item.preventa ? "PREVENTA · PRÓXIMAMENTE FOTO" : "FOTO PENDIENTE"}</span>
+          <span class="mt-1 block font-mono text-[10px] text-textSecondary">${label}</span>
         </div>
       `;
+    };
 
-      if (!src) return fallback;
+    function renderMedia(item) {
+      const candidates = getCandidateUrls(item);
+      const stroke = item.preventa ? "#0D9488" : (item.type === "bandana" ? "#0D9488" : "#0284C7");
+      const label = item.preventa ? "PREVENTA · PRÓXIMAMENTE FOTO" : "FOTO PENDIENTE";
+
+      if (candidates.length === 0) {
+        return `
+          <div class="text-center">
+            <svg viewBox="0 0 200 105" class="mx-auto w-32">
+              <path d="M28 60 C28 24, 172 24, 172 60 L172 78 L28 78 Z" fill="#FFFFFF" stroke="${stroke}" stroke-width="2"/>
+              <path d="M26 68 Q100 80 174 68 L174 86 Q100 98 26 86 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+            </svg>
+            <span class="mt-1 block font-mono text-[10px] text-textSecondary">${label}</span>
+          </div>
+        `;
+      }
+
+      const [first, ...rest] = candidates;
+      const encodedRest = encodeURIComponent(JSON.stringify(rest));
 
       return `
         <img
-          src="${src}"
+          src="${first}"
           alt="${item.name}"
           loading="lazy"
+          data-fallback-idx="0"
           class="h-full w-full object-contain transition duration-300 hover:scale-105"
-          onerror="this.parentElement.innerHTML = decodeURIComponent('${encodeURIComponent(fallback)}')"
+          onerror="handleImgError(this, '${encodedRest}', '${stroke}', '${label}')"
         />
       `;
     }
@@ -357,36 +504,42 @@
         return true;
       });
 
-      document.getElementById("grid").innerHTML = list.map(item => `
-        <article class="card-hover flex flex-col justify-between rounded-2xl border border-borderline bg-surface p-5">
-          <div>
-            <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
-              <span class="uppercase text-muted">${item.type === "gorro" ? "Gorro QX" : "Bandana QX"}</span>
-              ${item.tag ? `<span class="rounded-md border border-borderline bg-obsidian px-2 py-0.5 ${item.preventa ? "text-lilac" : "text-mintaccent"}">${item.tag}</span>` : ""}
+      document.getElementById("grid").innerHTML = list.map(item => {
+        const badgeStyle = item.preventa
+          ? "border-accent/30 bg-accent/10 text-accent"
+          : "border-primary/25 bg-primary/10 text-primaryHover";
+
+        return `
+          <article class="card-hover flex flex-col justify-between rounded-2xl border border-borderline bg-surface p-5 shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                <span class="uppercase text-textSecondary">${item.type === "gorro" ? "Gorro QX" : "Bandana QX"}</span>
+                ${item.tag ? `<span class="rounded-md border px-2 py-0.5 font-medium ${badgeStyle}">${item.tag}</span>` : ""}
+              </div>
+              <div onclick="openItemModal('${item.id}')" class="my-4 flex h-48 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-borderline bg-bgpage p-2">
+                ${renderMedia(item)}
+              </div>
+              <h3 class="font-display text-lg font-bold text-textPrimary">${item.name}</h3>
+              <p class="mt-1 text-xs text-textSecondary">${item.preventa ? "Preventa GR26 · Entrega después del 07 ene 27" : (item.type === "gorro" ? "Classic Fit o Volume Fit" : "Mayor cobertura y ajuste firme")}</p>
             </div>
-            <div class="my-4 flex h-48 items-center justify-center overflow-hidden rounded-xl border border-borderline/70 bg-obsidian p-2">
-              ${renderMedia(item)}
+            <div class="mt-5 flex items-center justify-between border-t border-borderline pt-4">
+              <span class="tabular-nums font-mono text-base font-bold text-textPrimary">$${item.price} MXN</span>
+              <button onclick="openItemModal('${item.id}')" class="rounded-xl bg-primary/10 px-3.5 py-2 text-xs font-semibold text-primary transition hover:bg-primary hover:text-white">
+                ${item.type === "gorro" ? "Elegir fit +" : "Agregar +"}
+              </button>
             </div>
-            <h3 class="font-display text-lg font-bold">${item.name}</h3>
-            <p class="mt-1 text-xs text-muted">${item.preventa ? "Preventa GR26 · Entrega después del 07 ene 27" : (item.type === "gorro" ? "Classic Fit o Volume Fit" : "Mayor cobertura y ajuste firme")}</p>
-          </div>
-          <div class="mt-5 flex items-center justify-between border-t border-borderline/70 pt-4">
-            <span class="font-mono text-base font-bold">$${item.price} MXN</span>
-            <button onclick="openItemModal('${item.id}')" class="rounded-lg bg-lilac/15 px-3.5 py-2 text-xs font-semibold text-lilac transition hover:bg-lilac hover:text-obsidian">
-              Pedir →
-            </button>
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
     }
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.cat;
         document.querySelectorAll(".filter-btn").forEach(b => {
-          b.className = "filter-btn rounded-lg border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-muted hover:text-ink";
+          b.className = "filter-btn rounded-xl border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-textSecondary hover:border-primary/40 hover:text-textPrimary";
         });
-        btn.className = "filter-btn rounded-lg border border-lilac bg-lilac/15 px-3.5 py-2 text-xs font-semibold text-lilac";
+        btn.className = "filter-btn rounded-xl border border-primary bg-primary px-3.5 py-2 text-xs font-semibold text-white shadow-2xs";
         renderCatalog();
       });
     });
@@ -395,6 +548,8 @@
       const item = CATALOG.find(i => i.id === id);
       if (!item) return;
 
+      modalQty = 1;
+      document.getElementById("m-qty").textContent = "1";
       document.getElementById("m-meta").textContent = `${item.type === "gorro" ? "GORRO QX" : "BANDANA QX"}${item.tag ? " · " + item.tag.toUpperCase() : ""}`;
       document.getElementById("m-name").textContent = item.name;
       document.getElementById("m-img").innerHTML = renderMedia(item);
@@ -404,14 +559,19 @@
       fitWrap.classList.toggle("hidden", item.type !== "gorro");
 
       document.getElementById("m-confirm").onclick = () => {
-        const fitText = item.type === "gorro" ? ` (${document.getElementById("m-fit").value})` : "";
-        const preText = item.preventa ? " [PREVENTA GR26 - entrega después del 07 ene 27]" : "";
-        openWA(`Hola ${CONFIG.brandName}, quiero pedir ${item.name} — ${item.type === "gorro" ? "Gorro QX" : "Bandana QX"}${fitText}${preText} ($${item.price} MXN).`);
+        const fit = item.type === "gorro" ? document.getElementById("m-fit").value : "Único";
+        addToCart(item, fit, modalQty);
+        closeModal();
       };
 
       const modal = document.getElementById("modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("m-qty").textContent = String(modalQty);
     }
 
     function closeModal() {
@@ -420,11 +580,169 @@
       modal.classList.remove("flex");
     }
 
-    function openWA(message) {
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2200);
+    }
+
+    function addToCart(item, fit, qty) {
+      const key = `${item.id}__${fit}`;
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          key,
+          id: item.id,
+          name: item.name,
+          type: item.type,
+          fit,
+          price: item.price,
+          preventa: item.preventa,
+          qty
+        });
+      }
+      saveCart();
+      showToast(`+ ${qty} ${item.name} agregado al carrito`);
+    }
+
+    function updateCartQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("cart-backdrop");
+      document.getElementById("ig-helper-msg").classList.add("hidden");
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function renderCart() {
+      const totalPieces = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      document.getElementById("cart-badge").textContent = String(totalPieces);
+      document.getElementById("hero-cart-count").textContent = String(totalPieces);
+      document.getElementById("cart-total-pieces").textContent = String(totalPieces);
+      document.getElementById("cart-total-amount").textContent = `$${totalAmount} MXN`;
+
+      const floatBtn = document.getElementById("floating-cart-btn");
+      if (totalPieces > 0) {
+        floatBtn.classList.remove("hidden");
+        floatBtn.classList.add("flex");
+        document.getElementById("float-count").textContent = String(totalPieces);
+        document.getElementById("float-total").textContent = `$${totalAmount}`;
+      } else {
+        floatBtn.classList.add("hidden");
+        floatBtn.classList.remove("flex");
+      }
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-borderline bg-surface p-8 text-center">
+            <p class="font-display text-sm font-bold text-textPrimary">Tu carrito está vacío</p>
+            <p class="mt-1 text-xs text-textSecondary">Explora el catálogo y acumula tus gorros o bandanas favoritos.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-borderline bg-surface p-3.5 shadow-2xs">
+          <div>
+            <p class="font-display text-sm font-bold text-textPrimary">${item.name}</p>
+            <p class="mt-0.5 font-mono text-[11px] text-textSecondary">
+              ${item.type === "gorro" ? `Gorro QX · ${item.fit}` : "Bandana QX"}${item.preventa ? " · PREVENTA" : ""}
+            </p>
+            <p class="tabular-nums mt-1 font-mono text-xs font-semibold text-accent">$${item.price} c/u · Subtotal: $${item.price * item.qty}</p>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="updateCartQty('${item.key}', -1)" class="h-7 w-7 rounded-lg border border-borderline bg-bgpage font-mono text-xs text-textPrimary hover:border-primary">-</button>
+            <span class="tabular-nums w-6 text-center font-mono text-xs font-semibold text-textPrimary">${item.qty}</span>
+            <button onclick="updateCartQty('${item.key}', 1)" class="h-7 w-7 rounded-lg border border-borderline bg-bgpage font-mono text-xs text-textPrimary hover:border-primary">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildOrderSummary() {
+      const totalPieces = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const note = document.getElementById("customer-note").value.trim();
+
+      const lines = cart.map((item, i) => {
+        const tipo = item.type === "gorro" ? `Gorro QX (${item.fit})` : "Bandana QX";
+        const pre = item.preventa ? " [PREVENTA GR26]" : "";
+        return `${i + 1}. ${item.qty}x ${item.name} — ${tipo}${pre} ($${item.price * item.qty} MXN)`;
+      });
+
+      return [
+        `Hola ${CONFIG.brandName}, quiero confirmar disponibilidad de este pedido:`,
+        note ? `Cliente: ${note}` : null,
+        "",
+        ...lines,
+        "",
+        `Total piezas: ${totalPieces}`,
+        `Total estimado: $${totalAmount} MXN`,
+        "(Entiendo que el pedido se confirma al realizar el pago)."
+      ].filter(Boolean).join("\n");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Agrega al menos un modelo al carrito");
+        return;
+      }
+      const message = buildOrderSummary();
       window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank");
     }
 
+    async function checkoutInstagram() {
+      if (cart.length === 0) {
+        showToast("Agrega al menos un modelo al carrito");
+        return;
+      }
+      const message = buildOrderSummary();
+      try {
+        await navigator.clipboard.writeText(message);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = message;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      document.getElementById("ig-helper-msg").classList.remove("hidden");
+      window.open(`https://ig.me/m/${CONFIG.instagramHandle}`, "_blank");
+    }
+
     renderCatalog();
+    renderCart();
   </script>
 </body>
 </html>
